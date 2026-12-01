@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ComPhone — Receive</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <h1>ComPhone</h1>
+    <p class="sub">Receive files from a nearby sender</p>
+
+    <section id="join-panel">
+      <label for="code">Join code</label>
+      <input id="code" type="text" autocomplete="off" spellcheck="false" maxlength="12" placeholder="e.g. 7K4M2P" />
+      <button id="join-btn" type="button">Join</button>
+      <p id="join-err" class="err" hidden></p>
+    </section>
+
+    <section id="files-panel" hidden>
+      <h2>Files</h2>
+      <ul id="file-list"></ul>
+      <div class="row">
+        <button id="zip-btn" type="button">Download all as zip</button>
+      </div>
+      <p id="status" class="status"></p>
+      <div id="install" class="install" hidden>
+        <h2>Next time, skip the browser</h2>
+        <p>Download ComPhone for this device:</p>
+        <div class="row">
+          <a id="inst-win" href="/install/windows" hidden>Windows app</a>
+          <a id="inst-and" href="/install/android" hidden>Android APK</a>
+        </div>
+        <p id="install-note" class="meta" hidden></p>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
+

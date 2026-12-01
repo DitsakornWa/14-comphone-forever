@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ComPhone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>ComPhone</h1>
+    <p class="sub">Send files to a nearby phone or PC</p>
+    <p id="github" class="link"></p>
+    <p id="update" class="meta"></p>
+    <button id="update-now" type="button" hidden>Download update</button>
+
+    <section id="scan-box">
+      <button id="scan" type="button">Scan QR with camera</button>
+      <p id="scan-status" class="meta"></p>
+      <video id="camera" autoplay playsinline muted hidden></video>
+      <canvas id="scan-canvas" hidden></canvas>
+    </section>
+
+    <div id="warn" class="warn" hidden></div>
+
+    <section id="idle">
+      <button id="pick">Choose files…</button>
+      <ul id="picked"></ul>
+      <label for="ssid">Wi‑Fi name (optional)</label>
+      <input id="ssid" type="text" placeholder="e.g. ChulaWiFi or CafeGuest" />
+      <label class="check">
+        <input id="internet" type="checkbox" checked />
+        Internet link (campus / locked Wi‑Fi like ChulaWiFi)
+      </label>
+      <p id="tunnel-hint" class="meta"></p>
+      <button id="start" disabled>Start session</button>
+    </section>
+
+    <section id="active" hidden>
+      <p class="code-label">Join link (code included)</p>
+      <p id="code" class="code"></p>
+      <img id="qr" alt="QR code" width="200" height="200" />
+      <p id="url" class="url"></p>
+      <ul id="alt-urls" class="alt-urls"></ul>
+      <div id="install-box" class="install" hidden>
+        <p>Download app for next time:</p>
+        <div class="row">
+          <a id="inst-win" href="#" hidden>Windows app</a>
+          <a id="inst-and" href="#" hidden>Android APK</a>
+        </div>
+      </div>
+      <p id="tip" class="tip" hidden></p>
+      <p id="meta" class="meta"></p>
+      <button id="stop">Stop session</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

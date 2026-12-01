@@ -1,0 +1,106 @@
+===== RELEASE BADGING =====
+package: name='com.comphone.app' versionCode='2' versionName='0.1.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'26'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_DATA_SYNC'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'
+uses-permission: name='com.comphone.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'ComPhone'
+
+===== RELEASE APKSIGNER min-sdk 35 =====
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=ComPhone, OU=Dev, O=ComPhone, L=Local, ST=Local, C=TH
+Signer #1 certificate SHA-256 digest: 46551605ec1f425f2311e4e63632b579162726778ec5e271f571e60ce6c68612
+Signer #1 certificate SHA-1 digest: f0b8e488eedd2a812bf865ccac0ccc64883728ef
+Signer #1 certificate MD5 digest: 4e504f29952ee17ed69dc77f1f3ef170
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 3c661ad632949c7819d754afc5e39d43518f4a1d1c87e2782c0a55df78081aee
+Signer #1 public key SHA-1 digest: ef8f2674f1f119b39404fc51aac8f20bfd68044d
+Signer #1 public key MD5 digest: e77242e2249dfc24324f30890d7acdd3
+
+===== RELEASE ZIPALIGN 4 =====
+
+
+zipalign 4 exit 0 (no output means aligned)
+===== RELEASE ZIPALIGN 16 =====
+
+
+zipalign -P 16 exit 0 (no output means aligned)
+===== RELEASE KEYTOOL =====
+Alias name: comphone
+Creation date: 28 �.�. 2569
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=ComPhone, OU=Dev, O=ComPhone, L=Local, ST=Local, C=TH
+Issuer: CN=ComPhone, OU=Dev, O=ComPhone, L=Local, ST=Local, C=TH
+Serial number: b2b00ea17273b08b
+Valid from: Fri Aug 28 11:35:12 ICT 2026 until: Tue Jan 13 11:35:12 ICT 2054
+Certificate fingerprints:
+	 SHA1: F0:B8:E4:88:EE:DD:2A:81:2B:F8:65:CC:AC:0C:CC:64:88:37:28:EF
+	 SHA256: 46:55:16:05:EC:1F:42:5F:23:11:E4:E6:36:32:B5:79:16:27:26:77:8E:C5:E2:71:F5:71:E6:0C:E6:C6:86:12
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 11 EB D5 D5 90 E0 7C E3   4C A1 3D 61 61 B1 C9 CA  ........L.=aa...
+0010: 9A 0C C5 A9                                        ....
+]
+]
+
+===== DEBUG BADGING =====
+package: name='com.comphone.app' versionCode='1' versionName='0.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'26'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+
+===== DEBUG APKSIGNER =====
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 208f7b64124f862e68ca54c53aa46000d2bf8bbc6e45f11862309cacf7d0b836
+Signer #1 certificate SHA-1 digest: 5bced6f10dc964f0325c4efa1d2fca9e84f945f4
+Signer #1 certificate MD5 digest: aee5a2b66c06c78eadc5a70359ba1984
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 188e3ba02786cbf0317d48f0532446a6bf45fbf752672eb9b386b480755b8d2a
+Signer #1 public key SHA-1 digest: 6f8a56476b27c7af74c9348074c37905de13bdc2
+Signer #1 public key MD5 digest: 6d179a844cb7bf38371b3d41a55da5cb
+
+===== DEBUG KEYTOOL =====
+
+Owner: C=US, O=Android, CN=Android Debug
+Valid from: Thu Aug 27 11:53:49 ICT 2026 until: Sat Aug 19 11:53:49 ICT 2056
+	 SHA256: 20:8F:7B:64:12:4F:86:2E:68:CA:54:C5:3A:A4:60:00:D2:BF:8B:BC:6E:45:F1:18:62:30:9C:AC:F7:D0:B8:36
+
+===== ZIP LIB AND DEX =====
+lib_entry_count=0
+dex_magic=dex\\n038
+
+===== GIT STATUS =====
+?? tasks/
+

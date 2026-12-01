@@ -1,0 +1,8 @@
+{
+  "name": "comphone-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "node copy.js",
+    "build": "node copy.js"
+  }
+}
