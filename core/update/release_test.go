@@ -87,6 +87,16 @@ func TestFetchAndDownload(t *testing.T) {
 	}
 }
 
+func TestRepoFromPageReadsTheGitHubPage(t *testing.T) {
+	got, err := RepoFromPage("https://github.com/DitsakornWa/14-comphone-forever/")
+	if err != nil || got != "DitsakornWa/14-comphone-forever" {
+		t.Fatalf("got %s %v", got, err)
+	}
+	if _, err := RepoFromPage("https://example.com/DitsakornWa/14-comphone-forever"); err == nil {
+		t.Fatal("a page that is not GitHub should be refused")
+	}
+}
+
 func TestMissingRelease(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)

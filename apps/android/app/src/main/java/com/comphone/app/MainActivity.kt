@@ -13,6 +13,7 @@ import android.os.Looper
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
@@ -68,46 +69,42 @@ class MainActivity : AppCompatActivity() {
         }
         handleShareIntent(intent)
         pollStatus()
-        checkUpdate()
+        showVersionAndUpdate()
     }
 
-    private fun checkUpdate() {
-        val link = findViewById<TextView>(R.id.github)
+    private fun showVersionAndUpdate() {
+        val current = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
+        findViewById<TextView>(R.id.appVersion).text = "Version $current"
+        val box = findViewById<EditText>(R.id.updateUrl)
+        box.setText(GithubUpdate.page)
+        findViewById<Button>(R.id.downloadUpdate).setOnClickListener {
+            updateFrom(box.text.toString())
+        }
+    }
+
+    private fun updateFrom(page: String) {
         val status = findViewById<TextView>(R.id.updateStatus)
         val button = findViewById<Button>(R.id.downloadUpdate)
-        link.text = GithubUpdate.page
-        link.setOnClickListener {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(GithubUpdate.page)))
+        val repo = try {
+            GithubUpdate.repoFromPage(page)
+        } catch (e: IllegalArgumentException) {
+            status.text = e.message
+            return
         }
-        status.text = "Checking GitHub…"
+        button.isEnabled = false
+        status.text = "Checking the page…"
         Thread {
             try {
                 val current = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
-                val release = GithubUpdate.fetchLatest()
-                runOnUiThread {
-                    if (!GithubUpdate.isNewer(current, release.version)) {
-                        status.text = "This program is the current release."
-                        return@runOnUiThread
+                val release = GithubUpdate.fetchLatest(repo)
+                if (!GithubUpdate.isNewer(current, release.version)) {
+                    runOnUiThread {
+                        button.isEnabled = true
+                        status.text = "This program is version $current. That page has no newer release."
                     }
-                    status.text = "Version ${release.version} is on GitHub. The download is the Android package from that release."
-                    button.visibility = View.VISIBLE
-                    button.setOnClickListener { downloadAndInstall(release) }
+                    return@Thread
                 }
-            } catch (_: GithubUpdate.NoRelease) {
-                runOnUiThread { status.text = "GitHub has no release yet." }
-            } catch (_: Exception) {
-                runOnUiThread { status.text = "The update check could not reach GitHub." }
-            }
-        }.start()
-    }
-
-    private fun downloadAndInstall(release: GithubUpdate.Release) {
-        val status = findViewById<TextView>(R.id.updateStatus)
-        val button = findViewById<Button>(R.id.downloadUpdate)
-        button.isEnabled = false
-        status.text = "Downloading the Android package…"
-        Thread {
-            try {
+                runOnUiThread { status.text = "Downloading version ${release.version}…" }
                 val dest = File(cacheDir, "updates/ComPhone.apk")
                 GithubUpdate.download(release.apkUrl, dest)
                 val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", dest)
@@ -119,10 +116,15 @@ class MainActivity : AppCompatActivity() {
                     button.isEnabled = true
                     startActivity(intent)
                 }
+            } catch (_: GithubUpdate.NoRelease) {
+                runOnUiThread {
+                    button.isEnabled = true
+                    status.text = "GitHub has no release yet."
+                }
             } catch (_: Exception) {
                 runOnUiThread {
                     button.isEnabled = true
-                    status.text = "The download did not finish."
+                    status.text = "The update did not finish."
                 }
             }
         }.start()

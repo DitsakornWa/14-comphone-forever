@@ -37,8 +37,21 @@ object GithubUpdate {
         return Release(versionName(tag), exe, apk)
     }
 
-    fun fetchLatest(): Release {
-        val conn = open("https://api.github.com/repos/$repo/releases/latest")
+    fun repoFromPage(page: String): String {
+        var value = page.trim().removeSuffix(".git").trimEnd('/')
+        val prefix = "https://github.com/"
+        if (!value.lowercase().startsWith(prefix)) {
+            throw IllegalArgumentException("The address must be a GitHub page.")
+        }
+        val parts = value.substring(prefix.length).split('/')
+        if (parts.size < 2 || parts[0].isBlank() || parts[1].isBlank()) {
+            throw IllegalArgumentException("The address must be a GitHub page.")
+        }
+        return parts[0] + "/" + parts[1]
+    }
+
+    fun fetchLatest(repoName: String = repo): Release {
+        val conn = open("https://api.github.com/repos/$repoName/releases/latest")
         conn.setRequestProperty("Accept", "application/vnd.github+json")
         try {
             if (conn.responseCode == 404) throw NoRelease()

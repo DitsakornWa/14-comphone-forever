@@ -27,6 +27,10 @@ func (a *App) GithubPage() string {
 	return update.Page
 }
 
+func (a *App) VersionName() string {
+	return version.Name
+}
+
 func (a *App) CheckUpdate() UpdateStatus {
 	status := UpdateStatus{Page: update.Page, Current: version.Name}
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
@@ -50,10 +54,14 @@ func (a *App) CheckUpdate() UpdateStatus {
 	return status
 }
 
-func (a *App) ApplyUpdate() error {
+func (a *App) ApplyUpdate(page string) error {
+	repo, err := update.RepoFromPage(page)
+	if err != nil {
+		return err
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 	defer cancel()
-	rel, err := update.FetchLatest(ctx, nil, update.Repo)
+	rel, err := update.FetchLatest(ctx, nil, repo)
 	if err != nil {
 		return err
 	}

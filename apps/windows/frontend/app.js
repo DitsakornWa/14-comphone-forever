@@ -350,32 +350,29 @@ scanBtn.onclick = () => {
 window.addEventListener("pagehide", () => stopCamera());
 
 async function showGithubUpdate() {
-  const github = document.getElementById("github");
+  const version = document.getElementById("version");
+  const box = document.getElementById("update-url");
   const update = document.getElementById("update");
   const button = document.getElementById("update-now");
   try {
-    const page = await window.go.main.App.GithubPage();
-    github.textContent = page;
-    github.onclick = () => window.go.main.App.OpenURL(page);
-    const status = await window.go.main.App.CheckUpdate();
-    update.textContent = status.message || "";
-    if (status.available) {
-      button.hidden = false;
-      button.onclick = async () => {
-        button.disabled = true;
-        button.textContent = "Downloading…";
-        try {
-          await window.go.main.App.ApplyUpdate();
-        } catch (e) {
-          update.textContent = "The download did not finish.";
-          button.disabled = false;
-          button.textContent = "Download update";
-        }
-      };
-    }
+    version.textContent = "Version " + (await window.go.main.App.VersionName());
+    box.value = await window.go.main.App.GithubPage();
   } catch (e) {
-    update.textContent = "The update check could not reach GitHub.";
+    version.textContent = "Version";
   }
+  button.onclick = async () => {
+    button.disabled = true;
+    button.textContent = "Updating…";
+    update.textContent = "Checking the page…";
+    try {
+      await window.go.main.App.ApplyUpdate(box.value);
+    } catch (e) {
+      const text = String(e).replace(/^Error:\s*/, "");
+      update.textContent = text || "The update did not finish.";
+      button.disabled = false;
+      button.textContent = "Update";
+    }
+  };
 }
 
 showGithubUpdate();

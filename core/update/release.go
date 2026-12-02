@@ -36,6 +36,23 @@ func parseGithub(raw string) (string, string) {
 	return repo, page
 }
 
+// RepoFromPage reads owner/name from a GitHub page address.
+func RepoFromPage(page string) (string, error) {
+	value := strings.TrimSpace(page)
+	value = strings.TrimSuffix(value, ".git")
+	value = strings.TrimRight(value, "/")
+	const prefix = "https://github.com/"
+	if len(value) < len(prefix) || !strings.EqualFold(value[:len(prefix)], prefix) {
+		return "", fmt.Errorf("the address must be a GitHub page")
+	}
+	rest := value[len(prefix):]
+	parts := strings.Split(rest, "/")
+	if len(parts) < 2 || parts[0] == "" || parts[1] == "" {
+		return "", fmt.Errorf("the address must be a GitHub page")
+	}
+	return parts[0] + "/" + parts[1], nil
+}
+
 func VersionName(tag string) string {
 	name := strings.TrimSpace(tag)
 	name = strings.TrimPrefix(name, "v")

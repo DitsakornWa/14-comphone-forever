@@ -19,6 +19,17 @@ class GithubUpdateTest {
     """.trimIndent()
 
     @Test
+    fun theBoxAddressIsTheGitHubRepository() {
+        assertEquals(
+            "DitsakornWa/14-comphone-forever",
+            GithubUpdate.repoFromPage("https://github.com/DitsakornWa/14-comphone-forever/"),
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            GithubUpdate.repoFromPage("https://example.com/DitsakornWa/14-comphone-forever")
+        }
+    }
+
+    @Test
     fun aHigherVersionIsAnUpdate() {
         assertTrue(GithubUpdate.isNewer("0.1.4", "0.1.5"))
         assertTrue(GithubUpdate.isNewer("0.1.4", "v0.1.10"))
