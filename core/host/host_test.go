@@ -39,7 +39,8 @@ func TestC9_WarnPublicFromSSIDHint(t *testing.T) {
 	}
 	if guest.PrimaryURL != "" && guest.JoinCode != "" {
 		// URL must carry code for QR / PC paste (C10 bootstrap payload)
-		if !contains(guest.PrimaryURL, guest.JoinCode) {
+		dashed := guest.JoinCode[:2] + "-" + guest.JoinCode[2:]
+		if !contains(guest.PrimaryURL, dashed) {
 			t.Fatalf("primary URL missing code: %s", guest.PrimaryURL)
 		}
 	}
@@ -67,7 +68,7 @@ func TestLockedCampusQRIsNotALocalAddress(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(res.PrimaryURL, "https://phone.trycloudflare.com/") || !strings.Contains(res.PrimaryURL, res.JoinCode) {
+	if !strings.HasPrefix(res.PrimaryURL, "https://phone.trycloudflare.com/") || !strings.Contains(res.PrimaryURL, res.JoinCode[:2]+"-"+res.JoinCode[2:]) {
 		t.Fatalf("phone on locked Wi-Fi cannot open QR %s", res.PrimaryURL)
 	}
 	if strings.Contains(res.PrimaryURL, "comphone.local") {
@@ -161,8 +162,11 @@ func TestHomeQRUsesLanAddress(t *testing.T) {
 	if !strings.HasPrefix(res.PrimaryURL, "http://") || strings.Contains(res.PrimaryURL, "comphone.local") {
 		t.Fatalf("home QR should be a local IP link, got %s", res.PrimaryURL)
 	}
-	if !strings.Contains(res.PrimaryURL, res.JoinCode) {
+	if len(res.JoinCode) != 4 || !strings.Contains(res.PrimaryURL, res.JoinCode[:2]+"-"+res.JoinCode[2:]) {
 		t.Fatalf("primary URL missing code: %s", res.PrimaryURL)
+	}
+	if res.TypeableURL != strings.TrimPrefix(res.PrimaryURL, "http://") {
+		t.Fatalf("typeable address %s", res.TypeableURL)
 	}
 }
 

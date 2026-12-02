@@ -53,16 +53,34 @@ class SessionHttpServer(
     }
 
     companion object {
-        private val joinCodeRe = Regex("^[A-HJ-NP-Z2-9]{6}$")
+        private val joinCodeRe = Regex("^[A-HJ-NP-Z2-9]{4,6}$")
 
         fun isJoinCode(raw: String): Boolean {
             val code = raw.uppercase().replace("-", "").trim()
             return joinCodeRe.matches(code)
         }
 
-        fun format(host: String, port: Int, code: String): String {
+        fun pathCode(code: String): String {
             val c = code.uppercase().replace("-", "")
-            return "http://$host:$port/$c"
+            return if (c.length == 4) c.substring(0, 2) + "-" + c.substring(2) else c
+        }
+
+        fun format(host: String, port: Int, code: String): String {
+            val portPart = if (port == 80) "" else ":$port"
+            return "http://$host$portPart/${pathCode(code)}"
+        }
+
+        fun typeable(full: String): String {
+            return if (full.startsWith("http://")) full.removePrefix("http://") else full
+        }
+
+        fun isRealWindowsProgram(file: File): Boolean {
+            if (!file.isFile || file.length() < 500_000L) return false
+            val head = ByteArray(2)
+            file.inputStream().use { input ->
+                if (input.read(head) < 2) return false
+            }
+            return head[0] == 'M'.code.toByte() && head[1] == 'Z'.code.toByte()
         }
     }
 
@@ -75,10 +93,11 @@ class SessionHttpServer(
 
     private fun sessionMeta(): JSONObject {
         val install = JSONObject()
-            .put("windows", artifact("ComPhone.exe") != null)
+            .put("windows", assetDir != null && isRealWindowsProgram(File(assetDir, "ComPhone.exe")))
             .put("android", artifact("ComPhone.apk") != null)
             .put("androidVersionName", host.versionName)
             .put("androidVersionCode", host.versionCode)
+            .put("windowsVersionName", host.versionName)
         return JSONObject()
             .put("id", joinCode)
             .put("fileCount", files.size)
@@ -194,6 +213,9 @@ class SessionHttpServer(
             else -> return newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "missing")
         }
         val file = artifact(name) ?: return newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "artifact not available")
+        if (name.endsWith(".exe") && !isRealWindowsProgram(file)) {
+            return newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "artifact not available")
+        }
         val bytes = file.readBytes()
         val mime = if (name.endsWith(".apk")) "application/vnd.android.package-archive" else "application/octet-stream"
         val res = newFixedLengthResponse(Response.Status.OK, mime, ByteArrayInputStream(bytes), bytes.size.toLong())
@@ -240,7 +262,7 @@ class SessionHttpServer(
 fun newJoinCode(): String {
     val alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     val rnd = java.security.SecureRandom()
-    return (1..6).map { alphabet[rnd.nextInt(alphabet.length)] }.joinToString("")
+    return (1..4).map { alphabet[rnd.nextInt(alphabet.length)] }.joinToString("")
 }
 
 fun newFileId(): String = UUID.randomUUID().toString().replace("-", "").take(16)

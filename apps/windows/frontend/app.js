@@ -10,6 +10,15 @@ const warn = document.getElementById("warn");
 const internet = document.getElementById("internet");
 const tunnelHint = document.getElementById("tunnel-hint");
 
+function shownCode(code) {
+  const plain = String(code || "").toUpperCase().replace(/-/g, "");
+  return plain.length === 4 ? plain.slice(0, 2) + "-" + plain.slice(2) : plain;
+}
+
+function typeableAddress(url) {
+  return String(url || "").replace(/^http:\/\//, "");
+}
+
 function renderPicked() {
   picked.innerHTML = files.map((f) => `<li>${f.split(/[/\\\\]/).pop()}</li>`).join("");
   startBtn.disabled = files.length === 0;
@@ -65,8 +74,8 @@ startBtn.onclick = async () => {
     } else {
       warn.hidden = true;
     }
-    document.getElementById("code").textContent = res.joinCode;
-    document.getElementById("url").textContent = res.primaryUrl;
+    document.getElementById("code").textContent = shownCode(res.joinCode);
+    document.getElementById("url").textContent = res.typeableUrl || typeableAddress(res.primaryUrl);
     document.getElementById("meta").textContent =
       `Port ${res.port} · expires ${res.expiresAt}` +
       (res.primaryUrl.includes("comphone.local") ? " · alias comphone.local" : "") +
@@ -83,7 +92,7 @@ startBtn.onclick = async () => {
     (res.urls || []).forEach((u) => {
       if (u === res.primaryUrl) return;
       const li = document.createElement("li");
-      li.textContent = u;
+      li.textContent = typeableAddress(u);
       alt.appendChild(li);
     });
     const box = document.getElementById("install-box");

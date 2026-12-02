@@ -179,7 +179,7 @@ class SessionService : Service() {
         return HostInfo(pkg.versionName ?: "0.0.0", code)
     }
 
-    /** Serve the installed APK so receivers can update with the same signing key. */
+    /** Serve the installed APK, and the Windows program bundled in this app. */
     private fun stageInstallArtifacts(dir: File) {
         try {
             val src = File(applicationInfo.sourceDir)
@@ -187,6 +187,22 @@ class SessionService : Service() {
                 src.copyTo(File(dir, "ComPhone.apk"), overwrite = true)
             }
         } catch (_: Exception) {
+        }
+        val exe = File(dir, "ComPhone.exe")
+        val copied = copyAsset("install/ComPhone.exe", exe)
+        if (!copied && !SessionHttpServer.isRealWindowsProgram(exe)) {
+            exe.delete()
+        }
+    }
+
+    private fun copyAsset(name: String, dest: File): Boolean {
+        return try {
+            assets.open(name).use { input ->
+                dest.outputStream().use { output -> input.copyTo(output) }
+            }
+            SessionHttpServer.isRealWindowsProgram(dest)
+        } catch (_: Exception) {
+            false
         }
     }
 

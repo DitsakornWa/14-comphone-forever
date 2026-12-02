@@ -19,6 +19,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.comphone.app.session.SessionHttpServer
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 import java.io.File
@@ -202,10 +203,10 @@ class MainActivity : AppCompatActivity() {
     private fun refreshSessionUi() {
         val code = SessionService.joinCode ?: return
         val url = SessionService.primaryUrl ?: return
-        findViewById<TextView>(R.id.code).text = code
-        findViewById<TextView>(R.id.url).text = url
+        findViewById<TextView>(R.id.code).text = SessionHttpServer.pathCode(code)
+        findViewById<TextView>(R.id.url).text = SessionHttpServer.typeable(url)
         findViewById<TextView>(R.id.pcHint).apply {
-            text = "One link — open on PC, code is already in the URL"
+            text = "Type the address, then the code. A browser adds http for a plain address."
             visibility = View.VISIBLE
         }
         findViewById<Button>(R.id.stop).visibility = View.VISIBLE

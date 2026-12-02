@@ -68,7 +68,7 @@ func (m *Manager) Start(paths []string, ttl time.Duration, artifacts map[string]
 	if ttl <= 0 {
 		ttl = DefaultTTL
 	}
-	code, err := randomCode(6)
+	code, err := randomCode(4)
 	if err != nil {
 		return nil, err
 	}
@@ -101,9 +101,14 @@ func (m *Manager) Start(paths []string, ttl time.Duration, artifacts map[string]
 		if v == "" {
 			continue
 		}
-		if _, err := os.Stat(v); err == nil {
-			arts[strings.ToLower(k)] = v
+		fi, err := os.Stat(v)
+		if err != nil || fi.IsDir() {
+			continue
 		}
+		if strings.EqualFold(k, "windows") && fi.Size() < 500_000 {
+			continue
+		}
+		arts[strings.ToLower(k)] = v
 	}
 	s := &Session{
 		ID:        id,

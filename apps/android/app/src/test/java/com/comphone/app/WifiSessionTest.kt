@@ -1,5 +1,6 @@
 package com.comphone.app
 
+import com.comphone.app.session.SessionHttpServer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -18,6 +19,21 @@ class WifiSessionTest {
     fun checkedBoxAsksForTheInternetLink() {
         assertTrue(WifiSession.wantsInternetLink(true))
         assertFalse(WifiSession.wantsInternetLink(false))
+    }
+
+    @Test
+    fun aShortCodeIsEasyToType() {
+        assertEquals("http://192.168.43.1/K7-M2", SessionHttpServer.format("192.168.43.1", 80, "k7m2"))
+        assertEquals("192.168.43.1/K7-M2", SessionHttpServer.typeable("http://192.168.43.1/K7-M2"))
+        assertTrue(SessionHttpServer.isJoinCode("K7-M2"))
+    }
+
+    @Test
+    fun anEmptyWindowsFileIsNotAProgram() {
+        val empty = java.io.File.createTempFile("comphone", ".exe")
+        empty.writeBytes(byteArrayOf())
+        assertFalse(SessionHttpServer.isRealWindowsProgram(empty))
+        empty.delete()
     }
 
     @Test

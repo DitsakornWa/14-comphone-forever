@@ -2,6 +2,13 @@
 REM Build debug APK (uses .tools\jdk-21 and local.properties sdk.dir)
 setlocal
 cd /d "%~dp0..\apps\android"
+if not exist "..\..\artifacts\ComPhone.exe" (
+  powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0build-windows.ps1"
+  if errorlevel 1 exit /b 1
+)
+if not exist "app\src\main\assets\install" mkdir "app\src\main\assets\install"
+copy /Y "..\..\artifacts\ComPhone.exe" "app\src\main\assets\install\ComPhone.exe"
+if errorlevel 1 exit /b 1
 call "%~dp0sync-receive-assets.bat"
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0fetch-cloudflared-android.ps1"
 if errorlevel 1 exit /b 1

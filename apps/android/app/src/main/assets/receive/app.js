@@ -278,6 +278,12 @@ async function loadInstall() {
 
     w.hidden = false;
 
+    const winName = (data.install && data.install.windowsVersionName) || hostName;
+
+    w.textContent = winName ? "Windows app v" + winName : "Windows app";
+
+    w.setAttribute("download", "ComPhone.exe");
+
     any = true;
 
   }

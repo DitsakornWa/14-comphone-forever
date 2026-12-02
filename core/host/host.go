@@ -68,6 +68,7 @@ type StartResult struct {
 	SessionID       string   `json:"sessionId"`
 	URLs            []string `json:"urls"`
 	PrimaryURL      string   `json:"primaryUrl"`
+	TypeableURL     string   `json:"typeableUrl"`
 	PublicURL       string   `json:"publicUrl"`
 	Port            int      `json:"port"`
 	WarnPublic      bool     `json:"warnPublic"`
@@ -159,7 +160,7 @@ func (h *Host) Start(files []string, artifacts map[string]string, ssidHint strin
 		}
 		h.stopTunnel = stop
 		h.publicURL = strings.TrimRight(base, "/")
-		public = h.publicURL + "/" + sess.JoinCode
+		public = h.publicURL + "/" + netutil.PathCode(sess.JoinCode)
 		primary = public
 	}
 
@@ -184,6 +185,7 @@ func (h *Host) Start(files []string, artifacts map[string]string, ssidHint strin
 		SessionID:       sess.ID,
 		URLs:            urls,
 		PrimaryURL:      primary,
+		TypeableURL:     netutil.TypeableJoin(primary),
 		PublicURL:       public,
 		Port:            port,
 		WarnPublic:      netutil.LooksPublicOrGuest(ssidHint) && !campus,
